@@ -14,6 +14,8 @@ from app.main import app
 async def db_session_factory() -> AsyncIterator[async_sessionmaker[AsyncSession]]:
     """Provide a clean per-test async session factory backed by PostgreSQL."""
     settings = get_settings()
+
+    # Here use a test db if you don't want to erase your actual db everytime you run tests.
     test_engine = create_async_engine(settings.database_url, pool_pre_ping=True)
     factory = async_sessionmaker(
         bind=test_engine, class_=AsyncSession, expire_on_commit=False
